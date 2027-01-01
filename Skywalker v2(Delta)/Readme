@@ -1,24 +1,39 @@
-BLE_Host_Delta_v2.6z 適用於 ESP32-S3-Zero
-BLE_Host_Delta_v2.6 適用於 ESP32-S3-DevKitC-1-N16R8 與 ESP32-S3-Supermini
+**BLE_Host_Delta_v2.7** 適用於 ESP32-S3-DevKitC-1-N16R8、ESP32-S3-Supermini 與 ESP32-S3-Zero
 https://skywiki.coffee/books/modifications/page/skywalker-v2-hibean-firmware-installation
-重要提醒！請務必使用具備 OTG 功能，且可額外供電的 USB 傳輸線（例如 OTG Y 型線）！
-如果你沒有圖中的 USB OTG 線，也可以採用另一種方式：使用 ESP32-S3 DevKitC-1 開發板。這塊板子內建兩個 USB 接口，一個用來供電，另一個可直接連接烘豆機。一般具備傳輸功能的 USB 線即可連接，這是另一種便利的方案。
-由於 ESP32-S3-Zero 與 Supermini 只有單一個 USB 接口，無法單靠一般線材同時滿足供電與設備通訊的需求，因此必須搭配能同時供電與傳輸數據的 USB 線材。
+
+**v2.7 更新重點：**
+- 修復 CH340 `32-byte` 封包邊界導致的 ~16 秒溫度凍結問題（`in_buffer_size = 0` 與跨封包 `\r\n` 拼行優化）。
+- 新增 `> 3s` 資料斷流保護：預設採靜音逾時（維持多 App 相容性，避免 HiBean 報錯），若 PID 啟動中斷流則自動解除武裝並切斷加熱（`OT1,0`）。
+- 更新開機序列埠 Log 版本號為 `v2.7`。
+
+**重要提醒！請務必使用具備 OTG 功能，且可額外供電的 USB 傳輸線（例如 OTG Y 型線）！**
+- 由於 ESP32-S3-Zero 與 Supermini 只有單一個 USB 接口，無法單靠一般線材同時滿足供電與設備通訊的需求，因此必須搭配能同時供電與傳輸數據的 USB 線材。
+- 如果你使用 ESP32-S3-DevKitC-1 開發板（雙 USB 接口），請將烘豆機接在**原生 `USB` (OTG) 接口**，另一個 `UART` 接口用來供電。若 CH340 端未上電（讀數維持 0），請確認板背 `USB-OTG` 跳線是否需短接，或同樣改用 OTG Y 型線補上 5V 供電。
+
 如果你想搭配 Artisan 烘豆軟體使用，只需準備另一塊 ESP32-S3 開發板來製作成 BLE 橋接器（BLE Bridge）。將它插上電腦後，就能直接透過藍牙與 Artisan 連線。
+
 韌體 (Bin) 下載：
 https://github.com/matelbear/SkywalkerRoasterLab/tree/main/Artisan/BLE%20Bridge
+
 這是 Nirecue 的教學影片：
 https://www.youtube.com/watch?v=DgdGl4yswHo&t=738s
 
 _______________________________________________________________________________________________________________________________
 
-BLE_Host_1KG_v2.6z For ESP32-S3-Zero.
-BLE_Host_1KG_v2.6 For ESP32-S3-DevKitC-1-N16R8 and ESP32-S3-Supermini.
+**BLE_Host_Delta_v2.7** For ESP32-S3-DevKitC-1-N16R8, ESP32-S3-Supermini, and ESP32-S3-Zero.
 https://skywiki.coffee/books/modifications/page/skywalker-v2-hibean-firmware-installation
-Important! You must use a USB OTG cable that supports an external power supply!
-If you don't have the USB OTG cable shown in the picture, you can use an alternative method: use an ESP32-S3 DevKitC-1. This board has two USB ports—one for power and one for connecting to the roaster. A standard USB cable usually supports OTG, which makes this another viable connection method.
-The ESP32-S3-Zero and Supermini only have one USB port, so they cannot receive power and communicate simultaneously on their own. Therefore, you must use a USB cable capable of providing power and data transmission at the same time.
+
+**What's New in v2.7:**
+- Fixed the ~16s temperature freeze caused by 32-byte CH340 packet boundaries (`in_buffer_size = 0` with improved split-packet `\r\n` reassembly).
+- Added >3s stale-data protection: defaults to silent timeout for multi-app compatibility (prevents errors in HiBean), and automatically disarms PID & cuts heat (`OT1,0`) if RX stalls.
+- Updated boot serial log banner to `v2.7`.
+
+**Important! You must use a USB OTG cable that supports an external power supply (e.g., an OTG Y-cable)!**
+- The ESP32-S3-Zero and Supermini only have one USB port, so they cannot receive power and communicate simultaneously on their own. Therefore, you must use a USB cable capable of providing power and data transmission at the same time.
+- If you are using an ESP32-S3 DevKitC-1 (dual USB ports), connect the roaster to the **native `USB` (OTG) port** and use the `UART` port for power. Note: if the roaster stays unpowered/unenumerated (readings stay at 0), you may need to bridge the `USB-OTG` solder jumper on the back of the board or use a powered OTG Y-cable to inject 5V onto the native USB port.
+
 If you want to use Artisan, simply purchase another ESP32-S3 board to create a BLE bridge. Plug it into your computer, and you can connect to Artisan via BLE.
+
 Bin: https://github.com/matelbear/SkywalkerRoasterLab/tree/main/Artisan/BLE%20Bridge
 This is Nirecue's tutorial:
 https://www.youtube.com/watch?v=DgdGl4yswHo&t=738s
