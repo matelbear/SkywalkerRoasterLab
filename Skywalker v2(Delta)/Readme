@@ -10,12 +10,15 @@ https://skywiki.coffee/books/modifications/page/skywalker-v2-hibean-firmware-ins
 - 新增 `> 3s` 資料斷流保護：預設採靜音逾時（維持多 App 相容性，避免 HiBean 報錯），若 PID 啟動中斷流則自動解除武裝並切斷加熱（`OT1,0`）。
 - 更新開機序列埠 Log 與 BLE 韌體版本號為 `v2.7` / `v2.7z`。
 
+**特別感謝：**
+感謝 **Tilau（[@neuralldev](https://github.com/neuralldev)）** 協助找出 `32-byte` CH340 封包凍結的根本原因、提供除錯回饋並完成實烘驗證！（歡迎參考他的專案 [TilauScope](https://github.com/neuralldev/tilauscope_fork)）
+
 **重要提醒！請務必使用具備 OTG 功能，且可額外供電的 USB 傳輸線（例如 OTG Y 型線）！**
 - 由於 ESP32-S3-Zero 與 Supermini 只有單一個 USB 接口，無法單靠一般線材同時滿足供電與設備通訊的需求，因此必須搭配能同時供電與傳輸數據的 USB 線材。
 - 如果你使用 ESP32-S3-DevKitC-1 開發板（雙 USB 接口），請將烘豆機接在**原生 `USB` (OTG) 接口**，另一個 `UART` 接口用來供電。若 CH340 端未上電（讀數維持 0），請確認板背 `USB-OTG` 跳線是否需短接，或同樣改用 OTG Y 型線補上 5V 供電。
 
 **搭配電腦端 Artisan 使用（兩種方式擇一）：**
-- **免 BLE Bridge（推薦）：搭配 TilauScope** — 改用基於 Artisan 的社群分支 **TilauScope**（https://github.com/neuralldev/tilauscope_fork ），即可直接使用電腦內建的藍牙連線，**不需要額外準備 BLE Bridge**。（請確認電腦藍牙已開啟，且**不要**先在系統藍牙設定裡手動配對，直接從軟體內掃描連線即可。）
+- **免 BLE Bridge（推薦）：搭配 TilauScope** — 改用基於 Artisan 的社群分支 **[TilauScope](https://github.com/neuralldev/tilauscope_fork)**，即可直接使用電腦內建的藍牙連線，**不需要額外準備 BLE Bridge**。（請確認電腦藍牙已開啟，且**不要**先在系統藍牙設定裡手動配對，直接從軟體內掃描連線即可。）
 - **原版 Artisan：搭配 BLE Bridge** — 若使用原版官方 Artisan，只需準備另一塊 ESP32-S3 開發板來製作成 BLE 橋接器（BLE Bridge），插上電腦後即可透過藍牙與 Artisan 連線。
 
 韌體 (Bin) 下載：
@@ -38,12 +41,15 @@ https://skywiki.coffee/books/modifications/page/skywalker-v2-hibean-firmware-ins
 - Added >3s stale-data protection: defaults to silent timeout for multi-app compatibility (prevents errors in HiBean), and automatically disarms PID & cuts heat (`OT1,0`) if RX stalls.
 - Updated boot serial log banner and BLE firmware revision to `v2.7` / `v2.7z`.
 
+**Special Thanks:**
+Big thanks to **Tilau ([@neuralldev](https://github.com/neuralldev))** for tracking down the 32-byte CH340 packet freeze, debugging, and validating this release with real roast testing! (Check out his project [TilauScope](https://github.com/neuralldev/tilauscope_fork).)
+
 **Important! You must use a USB OTG cable that supports an external power supply (e.g., an OTG Y-cable)!**
 - The ESP32-S3-Zero and Supermini only have one USB port, so they cannot receive power and communicate simultaneously on their own. Therefore, you must use a USB cable capable of providing power and data transmission at the same time.
 - If you are using an ESP32-S3 DevKitC-1 (dual USB ports), connect the roaster to the **native `USB` (OTG) port** and use the `UART` port for power. Note: if the roaster stays unpowered/unenumerated (readings stay at 0), you may need to bridge the `USB-OTG` solder jumper on the back of the board or use a powered OTG Y-cable to inject 5V onto the native USB port.
 
 **Using with Artisan on PC (Two Options):**
-- **No BLE Bridge Needed — TilauScope:** Use **TilauScope** (a community fork of Artisan: https://github.com/neuralldev/tilauscope_fork ) to connect directly using your computer's built-in Bluetooth—**no extra BLE Bridge board required**. (Make sure Bluetooth is enabled, and do **not** manually pair the device in Windows/macOS Bluetooth settings first; connect directly inside the app.)
+- **No BLE Bridge Needed — TilauScope:** Use **[TilauScope](https://github.com/neuralldev/tilauscope_fork)** (a community fork of Artisan) to connect directly using your computer's built-in Bluetooth—**no extra BLE Bridge board required**. (Make sure Bluetooth is enabled, and do **not** manually pair the device in Windows/macOS Bluetooth settings first; connect directly inside the app.)
 - **Stock Artisan — BLE Bridge:** If you prefer standard Artisan, get another ESP32-S3 board to make a BLE Bridge. Plug it into your computer, and you can connect to Artisan via BLE.
 
 Bin: https://github.com/matelbear/SkywalkerRoasterLab/tree/main/Artisan/BLE%20Bridge
